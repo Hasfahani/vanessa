@@ -12,6 +12,7 @@
         // Our photos are stored scrambled. Only the right phrase can turn them back into pictures.
         const photoVault = (() => {
             const opened = new Map();
+            const ready = [];
             let key = null;
             const fromBase64 = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
             const decrypt = (secret, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: data.subarray(0, 12) }, secret, data.subarray(12));
@@ -35,7 +36,12 @@
                             const response = await fetch(`assets/locked/${name}.bin`);
                             if (!response.ok) throw new Error(`Photo ${name} is missing`);
                             const picture = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
-                            return URL.createObjectURL(new Blob([picture], { type: "image/webp" }));
+                            // Prepared fully before it is shown, so swapping photos never blinks.
+                            const image = new Image();
+                            image.src = URL.createObjectURL(new Blob([picture], { type: "image/webp" }));
+                            await image.decode();
+                            ready.push(image);
+                            return image.src;
                         })();
                         photo.catch(() => opened.delete(name));
                         opened.set(name, photo);
