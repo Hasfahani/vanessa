@@ -1,2 +1,2 @@
 // Made by tools/lock-photos.mjs. Nothing here reveals the phrase.
-const PHOTO_LOCK = {"salt":"4xaQ6aIf94zhbLwhJxRiQg==","iterations":600000,"check":"KW7GQXYjAC3+tNS0DpUzjCPaQpiLPD9m0F5CldYVX9pPxL9w5aiQ"};
+const PHOTO_LOCK = {"salt":"ECgeQv/E5xBSgEldmlLEvw==","iterations":600000,"check":"4WIAK8cQELEbDgz5nMcbe9Q3D7mJYu/WQWjKBkFBT7QlX0u1i7pP"};

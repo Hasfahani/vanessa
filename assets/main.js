@@ -1234,7 +1234,10 @@
                 image.alt = small.alt;
                 image.classList.add("is-in");
                 $("#albumGlow").style.backgroundImage = small.src ? `url("${small.src}")` : "none";
-                $("#albumCaption").textContent = button.dataset.caption;
+                const caption = $("#albumCaption");
+                caption.textContent = button.dataset.caption;
+                caption.lang = button.closest("[lang]").lang;
+                caption.dir = caption.lang === "ar" ? "rtl" : "ltr";
                 $("#albumCount").textContent = `${index + 1} of ${photos.length}`;
                 [index + 1, index - 1].forEach((near) => {
                     photoVault.open(photos[(near + photos.length) % photos.length].dataset.key).catch(() => {});
