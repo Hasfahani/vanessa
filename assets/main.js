@@ -16,6 +16,19 @@
             let key = null;
             const fromBase64 = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
             const decrypt = (secret, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: data.subarray(0, 12) }, secret, data.subarray(12));
+            // A saved copy can be out of date after an update, or the signal can drop: then ask again for a fresh one.
+            const collect = async (name) => {
+                for (let attempt = 0; ; attempt += 1) {
+                    try {
+                        const response = await fetch(`assets/locked/${name}.bin`, { cache: attempt ? "reload" : "default" });
+                        if (!response.ok) throw new Error(`Photo ${name} is missing`);
+                        return await decrypt(key, new Uint8Array(await response.arrayBuffer()));
+                    } catch (error) {
+                        if (attempt === 3) throw error;
+                        await new Promise((resolve) => { window.setTimeout(resolve, attempt * 900); });
+                    }
+                }
+            };
             return {
                 async unlock(phrase) {
                     const words = phrase.toLowerCase().replace(/[^a-z]+/g, " ").trim();
@@ -33,9 +46,7 @@
                     if (window.location.protocol === "file:") return Promise.resolve(`assets/images/us/${name}.webp`);
                     if (!opened.has(name)) {
                         const photo = (async () => {
-                            const response = await fetch(`assets/locked/${name}.bin`);
-                            if (!response.ok) throw new Error(`Photo ${name} is missing`);
-                            const picture = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
+                            const picture = await collect(name);
                             // Prepared fully before it is shown, so swapping photos never blinks.
                             const image = new Image();
                             image.src = URL.createObjectURL(new Blob([picture], { type: "image/webp" }));
@@ -1228,7 +1239,10 @@
                 void image.offsetWidth;
                 const shown = index;
                 if (small.src) image.src = small.src; else image.removeAttribute("src");
-                photoVault.open(button.dataset.key).then((photo) => { if (index === shown) image.src = photo; }).catch(() => {});
+                photoVault.open(button.dataset.key).then((photo) => {
+                    if (index === shown) image.src = photo;
+                    if (!small.src) small.src = photo;
+                }).catch(() => {});
                 image.width = small.getAttribute("width");
                 image.height = small.getAttribute("height");
                 image.alt = small.alt;
