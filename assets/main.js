@@ -315,6 +315,12 @@
             });
         }
 
+        // Habib's first text says good morning only when it is morning for her.
+        function initGreeting() {
+            const hour = new Date().getHours();
+            if (hour >= 5 && hour < 12) $("#textGreeting").textContent = "Sabaho ya albe";
+        }
+
         function initReveal() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
@@ -476,8 +482,10 @@
             const questionEl = $("#quizQuestion");
             const optionsEl = $("#quizOptions");
             const messageEl = $("#quizMessage");
+            const textEl = $("#quizText");
 
             function render() {
+                textEl.hidden = questionIndex < quizQuestions.length;
                 if (questionIndex >= quizQuestions.length) {
                     const perfect = score === quizQuestions.length;
                     questionEl.textContent = perfect ? "You know his heart perfectly 💖" : `You got ${score} of ${quizQuestions.length}. His heart is still completely yours.`;
@@ -1422,6 +1430,7 @@
         initTimeline();
         initReveal();
         initMeter();
+        initGreeting();
         initForever();
         initHugs();
         initLetter();
@@ -1486,10 +1495,10 @@
             "Your laugh makes everything better 💛",
             "You are kinder than you know 💛",
             "Same moon, same love 🌙",
-            "بحبك 💛",
-            "يا روحي إنتِ 💛",
-            "تقبريني 💛",
-            "يا عمري 💛",
+            "Bhebbik 💛",
+            "Ya rooh albe 💛",
+            "Bmoot fike 💛",
+            "Ma bedde ghayrik 💛",
             "You are my favourite thought 💛",
             "The way you care so deeply 💛",
             "Your voice is my favourite sound 💛",

@@ -42,29 +42,30 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
 /* In Arabic */
 .arabic-room { padding: 34px 0; text-align: center; }
 .arabic-room .eyebrow { text-align: center; }
-.arabic-big { margin: 18px 0 20px; font: 400 clamp(50px, 8.4vw, 104px)/1.5 'Amiri', 'Noto Naskh Arabic', serif; color: var(--crimson); }
-.arabic-said { margin: 0 0 6px; font: italic 500 clamp(25px, 3vw, 34px)/1.3 'Cormorant Garamond', Georgia, serif; color: var(--crimson-soft); }
-.arabic-room .arabic-said, .arabic-room .arabic-list em { font-variant-numeric: lining-nums; }
-.arabic-means { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-.arabic-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 48px); margin: 44px 0 0; padding: 0; list-style: none; }
-.arabic-list li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 6px 28px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 14px; line-height: 1.7; }
-.arabic-line { font: 400 33px/1.7 'Amiri', 'Noto Naskh Arabic', serif; color: var(--crimson); }
-.arabic-list em { font: italic 500 21px/1.3 'Cormorant Garamond', Georgia, serif; color: var(--crimson-soft); }
+/* His own phrases, spelled the way he texts them. Lining numerals keep the 3 and 5 readable. */
+.arabic-big { max-width: 900px; margin: 18px auto 0; font: italic 500 clamp(42px, 6.6vw, 82px)/1.12 'Cormorant Garamond', Georgia, serif; color: var(--crimson); text-wrap: balance; }
+.arabic-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 48px); margin: 46px 0 0; padding: 0; list-style: none; }
+.arabic-list li { display: grid; place-items: center; min-height: 112px; padding: 20px 6px; border-top: 1px solid var(--edge); font: italic 500 27px/1.3 'Cormorant Garamond', Georgia, serif; color: var(--crimson-soft); text-wrap: balance; }
+.arabic-room .arabic-big, .arabic-room .arabic-list li, .habib-text p { font-variant-numeric: lining-nums; }
 
-/* Us, right now: a small part only in Arabic. A second photo sits beside the first by itself. */
-.arabic-now { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(30px, 6vw, 84px); align-items: center; padding: clamp(34px, 5vw, 64px); border-radius: 5px; background: var(--rose-wash); font-family: 'Amiri', 'Noto Naskh Arabic', serif; letter-spacing: 0; }
-.arabic-now-photos { display: flex; gap: 22px; }
-.arabic-now .print { width: min(340px, 38vw); transform: rotate(-1.8deg); }
-.arabic-now .print:nth-child(2) { transform: rotate(2deg) translateY(18px); }
-.arabic-now .print:not(:only-child) { width: min(250px, 26vw); }
-.arabic-now .us-photo { aspect-ratio: 3 / 4; }
-.arabic-now .us-photo img { object-position: 50% 58%; }
-.arabic-now .print figcaption { font: 400 23px/1.6 'Amiri', 'Noto Naskh Arabic', serif; }
-.arabic-now h2 { margin: 0 0 18px; font: 400 clamp(52px, 6.6vw, 84px)/1.45 'Amiri', 'Noto Naskh Arabic', serif; color: var(--crimson); letter-spacing: 0; }
-.arabic-now-words p { text-wrap: balance; margin: 0 0 12px; max-width: 480px; font-size: clamp(23px, 2.1vw, 27px); line-height: 1.85; color: var(--ink); }
-.arabic-now-words .arabic-now-kicker { margin: 0; font-size: 21px; color: var(--accent); }
-.arabic-now-words .arabic-now-sign { margin: 22px 0 0; font-size: 28px; color: var(--crimson); }
-#albumCaption:lang(ar) { font: 400 clamp(25px, 2.6vw, 32px)/1.6 'Amiri', 'Noto Naskh Arabic', serif; }
+/* A text from Habib: one small bubble, like the ones on her phone. */
+.habib-text { display: flex; align-items: flex-end; gap: 12px; width: min(570px, 100%); margin: 0 auto; text-align: left; }
+.habib-text::before { content: 'H'; content: 'H' / ''; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--crimson); color: var(--surface); font: 600 21px/1 'Cormorant Garamond', Georgia, serif; }
+.habib-text p { margin: 0; padding: 16px 21px 17px; border-radius: 22px 22px 22px 5px; background: var(--rose-wash); color: var(--ink); font-family: 'Raleway', system-ui, sans-serif; font-size: 16.5px; font-weight: 500; line-height: 1.65; }
+.wrap > .habib-text:first-child { margin-top: 55px; }
+.film + .habib-text, .quiz-box + .habib-text { margin-top: 32px; }
+.finale-reveal .habib-text { margin-top: 34px; }
+
+/* Us right now: the two newest photos. */
+.us-now { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(30px, 6vw, 84px); align-items: center; padding: clamp(34px, 5vw, 64px); border-radius: 5px; background: var(--rose-wash); }
+.us-now-photos { display: flex; gap: 22px; }
+.us-now .print { width: min(250px, 26vw); transform: rotate(-1.8deg); }
+.us-now .print:nth-child(2) { transform: rotate(2deg) translateY(18px); }
+.us-now .us-photo { aspect-ratio: 3 / 4; }
+.us-now .us-photo img { object-position: 50% 58%; }
+.us-now .section-title { margin: 0 0 20px; text-align: left; font-size: clamp(46px, 5.4vw, 70px); }
+.us-now-text { margin: 0; max-width: 430px; font-size: 17px; line-height: 1.8; color: var(--ink); }
+.us-now-sign { margin: 22px 0 0; font: italic 500 30px/1.2 'Cormorant Garamond', Georgia, serif; color: var(--crimson); }
 
 /* Open when */
 .open-when-reading { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: 30px; }
@@ -147,7 +148,7 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
 .finale-reveal .us-photo { width: min(300px, 78%); aspect-ratio: 4 / 5; margin: 0 auto 30px; border: 9px solid #fffaf5; box-shadow: 0 18px 44px #00000047; transform: rotate(-2deg); }
 .finale-reveal .us-photo img { object-position: 50% 32%; }
 .finale:not(.promise-open) .finale-reveal { visibility: hidden; }
-.promise-open .finale-reveal { max-height: 1500px; }
+.promise-open .finale-reveal { max-height: 1900px; }
 
 /* The album */
 .album-open { overflow: hidden; }
@@ -173,11 +174,11 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
 @keyframes album-photo { from { opacity: 0; transform: scale(.975); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 899px) {
-  .arabic-now { grid-template-columns: 1fr; gap: 44px; }
-  .arabic-now-photos { justify-content: center; }
-  .arabic-now .print:not(:only-child) { width: min(290px, 48%); }
-  .arabic-now-words { text-align: center; }
-  .arabic-now-words p, .arabic-now-words .arabic-now-kicker, .arabic-now-words .arabic-now-sign { margin-inline: auto; }
+  .us-now { grid-template-columns: 1fr; gap: 44px; text-align: center; }
+  .us-now-photos { justify-content: center; }
+  .us-now .print { width: min(290px, 48%); }
+  .us-now .section-title, .us-now .eyebrow { text-align: center; }
+  .us-now-text { margin-inline: auto; }
   .us-lead { grid-template-columns: 1fr; }
   .us-lead-side { display: contents; }
   .us-lead-side .photo-story-head { order: -1; }
@@ -198,14 +199,17 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
   .hero-portrait .us-photo img { height: 430px; }
   .map-thumb { width: 46px; height: 46px; top: 13px; right: 13px; }
   .love-map-grid small { min-height: 34px; padding-right: 52px; }
-  .arabic-now { gap: 40px; padding: 40px 14px 34px; }
-  .arabic-now-photos { gap: 10px; }
-  .arabic-now .print { width: min(280px, 92%); }
-  .arabic-now .print:not(:only-child) { width: 50%; padding: 7px 7px 0; }
-  .arabic-now .print:not(:only-child) figcaption { padding: 8px 2px 12px; font-size: 18px; }
+  .us-now { gap: 40px; padding: 40px 14px 34px; }
+  .us-now-photos { gap: 10px; }
+  .us-now .print { width: 50%; padding: 7px 7px 0; }
+  .us-now .print figcaption { padding: 9px 2px 13px; font-size: 18px; }
   .arabic-room { padding: 14px 0; }
   .arabic-list { grid-template-columns: 1fr; margin-top: 30px; }
-  .arabic-list li { padding: 20px 6px 22px; }
+  .arabic-list li { min-height: 0; padding: 19px 6px 21px; }
+  .habib-text { gap: 9px; }
+  .habib-text::before { width: 32px; height: 32px; font-size: 18px; }
+  .habib-text p { padding: 14px 17px 15px; font-size: 16px; }
+  .wrap > .habib-text:first-child { margin-top: 35px; }
   .letter-print { float: none; width: min(270px, 94%); margin: 14px auto 30px; }
   .open-when-reading { grid-template-columns: 1fr; gap: 24px; margin-top: 26px; }
   .open-when-photos { min-height: 0; }
