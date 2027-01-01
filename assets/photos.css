@@ -173,6 +173,11 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
 @keyframes album-photo { from { opacity: 0; transform: scale(.975); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 899px) {
+  .arabic-now { grid-template-columns: 1fr; gap: 44px; }
+  .arabic-now-photos { justify-content: center; }
+  .arabic-now .print:not(:only-child) { width: min(290px, 48%); }
+  .arabic-now-words { text-align: center; }
+  .arabic-now-words p, .arabic-now-words .arabic-now-kicker, .arabic-now-words .arabic-now-sign { margin-inline: auto; }
   .us-lead { grid-template-columns: 1fr; }
   .us-lead-side { display: contents; }
   .us-lead-side .photo-story-head { order: -1; }
@@ -193,11 +198,11 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
   .hero-portrait .us-photo img { height: 430px; }
   .map-thumb { width: 46px; height: 46px; top: 13px; right: 13px; }
   .love-map-grid small { min-height: 34px; padding-right: 52px; }
-  .arabic-now { grid-template-columns: 1fr; gap: 30px; padding: 40px 22px 34px; }
-  .arabic-now-photos { justify-content: center; gap: 12px; }
+  .arabic-now { gap: 40px; padding: 40px 14px 34px; }
+  .arabic-now-photos { gap: 10px; }
   .arabic-now .print { width: min(280px, 92%); }
-  .arabic-now .print:not(:only-child) { width: 48%; padding: 7px 7px 0; }
-  .arabic-now-words { text-align: center; }
+  .arabic-now .print:not(:only-child) { width: 50%; padding: 7px 7px 0; }
+  .arabic-now .print:not(:only-child) figcaption { padding: 8px 2px 12px; font-size: 18px; }
   .arabic-room { padding: 14px 0; }
   .arabic-list { grid-template-columns: 1fr; margin-top: 30px; }
   .arabic-list li { padding: 20px 6px 22px; }
