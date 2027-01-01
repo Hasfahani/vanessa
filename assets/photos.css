@@ -44,7 +44,7 @@ body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.
 .arabic-room .eyebrow { text-align: center; }
 .arabic-big { margin: 18px 0 20px; font: 400 clamp(50px, 8.4vw, 104px)/1.5 'Amiri', 'Noto Naskh Arabic', serif; color: var(--crimson); }
 .arabic-said { margin: 0 0 6px; font: italic 500 clamp(25px, 3vw, 34px)/1.3 'Cormorant Garamond', Georgia, serif; color: var(--crimson-soft); }
-.arabic-said, .arabic-list em { font-variant-numeric: lining-nums; }
+.arabic-room .arabic-said, .arabic-room .arabic-list em { font-variant-numeric: lining-nums; }
 .arabic-means { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .arabic-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 48px); margin: 44px 0 0; padding: 0; list-style: none; }
 .arabic-list li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 6px 28px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 14px; line-height: 1.7; }
