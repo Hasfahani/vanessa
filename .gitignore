@@ -1,0 +1,3 @@
+# Our real photos stay on this computer. Only the locked copies in assets/locked/ go online.
+assets/images/WhatsApp*
+assets/images/us/

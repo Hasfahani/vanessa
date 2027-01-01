@@ -8,11 +8,12 @@
     <title>For Vanessa · Always, Habib</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="assets/images/vanessa-hero-letter-768.jpg" imagesrcset="assets/images/vanessa-hero-letter-768.jpg 768w, assets/images/vanessa-hero-letter-1280.jpg 1280w" imagesizes="(min-width: 900px) 46vw, 100vw">
+    <link rel="preload" as="image" href="assets/images/vanessa-hero-letter-1280.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Raleway:wght@400;500;600;700&family=Amiri:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
     <link rel="stylesheet" href="assets/timeless.css">
     <link rel="stylesheet" href="assets/ultimate.css">
+    <link rel="stylesheet" href="assets/photos.css">
     <link rel="icon" type="image/svg+xml" href="assets/heart.svg">
 </head>
 <body class="gate-locked">
@@ -33,7 +34,7 @@
             <p class="gate-copy">Some things are only meant for you. Enter our little phrase and come on in.</p>
             <form class="memory-form" id="websiteGateForm">
                 <label class="input-label" for="websiteGateInput">Our secret phrase</label>
-                <input class="password-input" id="websiteGateInput" aria-describedby="websiteGateError" type="password" autocomplete="off" placeholder="You know the words…" required>
+                <input class="password-input" id="websiteGateInput" aria-describedby="websiteGateError" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="You know the words…" required>
                 <button class="gold-button" type="submit">Open your little world <span aria-hidden="true">↗</span></button>
                 <div class="password-error" id="websiteGateError" aria-live="polite"></div>
             </form>
@@ -44,6 +45,7 @@
     <div class="chapter-wash" aria-hidden="true"></div>
     <div class="color-flood" id="colorFlood" hidden>
         <div class="color-flood-inner">
+            <img class="color-flood-photo" id="colorFloodPhoto" width="440" height="440" alt="">
             <p class="color-flood-of" id="colorFloodOf"></p>
             <h2 class="color-flood-name" id="colorFloodName"></h2>
             <p class="color-flood-line" id="colorFloodLine"></p>
@@ -71,6 +73,7 @@
             <a class="wordmark" href="#top" aria-label="Habib and Vanessa, back to top">h <span>&</span> v<span class="wordmark-dot">.</span></a>
             <nav aria-label="Main navigation">
                 <a href="#chapterOne">Letters</a>
+                <a href="#photoStory">Photos</a>
                 <a href="#coupons">Coupons</a>
                 <a href="#writeBack">Write back</a>
                 <a href="#foreverRoom">Forever <span aria-hidden="true">↗</span></a>
@@ -109,8 +112,8 @@
                 <p class="hero-signature">With all my love, <em>Habib</em></p>
             </div>
             <figure class="hero-portrait">
-                <img src="assets/images/vanessa-hero-letter-1280.jpg" srcset="assets/images/vanessa-hero-letter-768.jpg 768w, assets/images/vanessa-hero-letter-1280.jpg 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="853" alt="A candlelit love letter, a red rose, and all the words saved just for you" fetchpriority="high">
-                <figcaption><span>One heart. One person. Always.</span><em>For you, V.</em></figcaption>
+                <button class="us-photo" type="button" data-key="tram" data-caption="The best seat on the whole ride."><img data-locked="tram-sm" width="900" height="1600" alt="Vanessa smiling at the camera on a golden tram ride, with Habib leaning his head against hers"></button>
+                <figcaption><span>The best seat on the whole ride</span><em>You &amp; me.</em></figcaption>
                 <span class="portrait-stamp" aria-hidden="true">written with love<br>♡<br>kept forever</span>
             </figure>
             <a class="hero-scroll" href="#loveMap">A few little pieces of us <span aria-hidden="true">↓</span></a>
@@ -124,10 +127,10 @@
                     <p class="section-copy">For the days we are together, and the days we wish we were. Four little chapters, a few secrets hidden along the way, and a reminder that you are always on my mind. Take it slowly. There is no wrong way to read it.</p>
                 </div>
                 <div class="love-map-grid">
-                    <a href="#chapterOne"><small>Chapter I</small><strong>Words I keep <span aria-hidden="true">↗</span></strong><span>A sealed letter, open-when notes, and fourteen little truths.</span></a>
-                    <a href="#chapterTwo"><small>Chapter II</small><strong>The story of us</strong><span>A palette made of you, and every chapter still waiting.</span></a>
-                    <a href="#chapterThree"><small>Chapter III</small><strong>Little games</strong><span>Scratch-off coupons, a bouquet to build, and a jar of somedays.</span></a>
-                    <a href="#chapterFour"><small>Chapter IV</small><strong>The same sky</strong><span>Stars to connect, a heartbeat, and a page for your words.</span></a>
+                    <a href="#chapterOne"><img class="map-thumb" data-locked="map-1" width="168" height="168" alt=""><small>Chapter I</small><strong>Words I keep <span aria-hidden="true">↗</span></strong><span>A sealed letter, open-when notes, and fourteen little truths.</span></a>
+                    <a href="#chapterTwo"><img class="map-thumb" data-locked="map-2" width="168" height="168" alt=""><small>Chapter II</small><strong>The story of us</strong><span>Our photographs, a palette made of you, and every chapter still waiting.</span></a>
+                    <a href="#chapterThree"><img class="map-thumb" data-locked="map-3" width="168" height="168" alt=""><small>Chapter III</small><strong>Little games</strong><span>Scratch-off coupons, a bouquet to build, and a jar of somedays.</span></a>
+                    <a href="#chapterFour"><img class="map-thumb" data-locked="map-4" width="168" height="168" alt=""><small>Chapter IV</small><strong>The same sky</strong><span>Stars to connect, a heartbeat, and a page for your words.</span></a>
                 </div>
             </section>
             <section class="section daily-note-room reveal" id="dailyNoteRoom" aria-labelledby="dailyNoteTitle">
@@ -179,6 +182,11 @@
                     <span class="envelope-seal">♥</span>
                 </button>
                 <div class="letter-paper" id="letterPaper" role="region" aria-label="A letter from Habib" hidden>
+                    <figure class="print letter-print">
+                        <span class="note-tape" aria-hidden="true"></span>
+                        <button class="us-photo hush" type="button" data-key="kiss" data-caption="The one I would keep in my wallet forever."><img data-locked="kiss-sm" width="1200" height="1599" alt="Habib kissing Vanessa on the cheek in warm sunlight while she smiles at the camera"></button>
+                        <figcaption>The one I would keep in my wallet forever.</figcaption>
+                    </figure>
                     <p class="letter-salutation">My Vanessa,</p><p>
                     Loving you has become the softest certainty in my life. You are in my prayers, my plans, my late-night thoughts, and the quiet smile I get when your name appears. I do not want a love that only sounds beautiful. I want to build one that is patient, loyal, honest, playful, and brave enough to keep choosing you in every season. Every time I see you, I feel it again: my heart knows exactly where it belongs.</p><p class="letter-signature">Always yours,<br><em>Habib</em></p>
                 </div>
@@ -205,7 +213,27 @@
                         <strong>I choose you in every season.</strong>
                     </button>
                 </div>
-                <div class="open-when-note" id="openWhenNote" role="status">When you miss me, remember this: I am missing you too, probably at the exact same second, probably smiling at my phone like your name is a sunrise. Distance is loud sometimes, but my love is louder.</div>
+                <div class="open-when-reading">
+                    <div class="open-when-photos" id="openWhenPhotos">
+                        <figure class="open-when-photo is-phone">
+                            <button class="us-photo" type="button" data-key="video-call" data-caption="Kiss received. Every single time."><img data-locked="video-call-sm" width="735" height="1600" alt="Vanessa blowing a kiss through a video call, with Habib smiling in the corner of the screen"></button>
+                            <figcaption>Kiss received. Every single time.</figcaption>
+                        </figure>
+                        <figure class="open-when-photo" hidden>
+                            <button class="us-photo" type="button" data-key="train" data-caption="One shoulder, permanently reserved."><img data-locked="train-sm" width="1200" height="1599" alt="Vanessa pouting a kiss next to Habib on a train at night"></button>
+                            <figcaption>One shoulder, permanently reserved.</figcaption>
+                        </figure>
+                        <figure class="open-when-photo" hidden>
+                            <button class="us-photo" type="button" data-key="sofa" data-caption="Look who is right behind you."><img data-locked="sofa-sm" width="738" height="1307" alt="Vanessa smiling softly in front, with Habib sitting behind her, a fist held to his heart"></button>
+                            <figcaption>Look who is right behind you.</figcaption>
+                        </figure>
+                        <figure class="open-when-photo" hidden>
+                            <button class="us-photo" type="button" data-key="sweater" data-caption="Right here. Exactly like this."><img data-locked="sweater-sm" width="738" height="1306" alt="Vanessa resting her hand on Habib’s shoulder, both looking straight at the camera"></button>
+                            <figcaption>Right here. Exactly like this.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="open-when-note" id="openWhenNote" role="status">When you miss me, remember this: I am missing you too, probably at the exact same second, probably smiling at my phone like your name is a sunrise. Distance is loud sometimes, but my love is louder.</div>
+                </div>
             </section>
             <section class="section card reveal" id="typewriterSection">
                 <p class="eyebrow">Written just for you, live</p>
@@ -225,6 +253,10 @@
                 </div>
             </section>
             <section class="section score-room reveal" id="tenOutOfTen" aria-label="Vanessa is ten out of ten">
+                <figure class="score-photo">
+                    <button class="us-photo hush" type="button" data-key="sunlight" data-caption="Exhibit A: that smile."><img data-locked="sunlight-sm" width="1200" height="1599" alt="Vanessa laughing in a patch of bright sunlight, close beside Habib"></button>
+                    <figcaption>Exhibit A: that smile.</figcaption>
+                </figure>
                 <div class="score-copy">
                     <p class="eyebrow">Ten little things, one favourite person</p>
                     <h2 class="section-title">You, a thousand times you.</h2>
@@ -255,25 +287,55 @@
                 <h2 class="chapter-title">The story of us</h2>
                 <p class="chapter-line">Where we began, what we are, and how it feels from the inside.</p>
             </header>
-            <section class="section photo-story reveal" id="photoStory" aria-label="A symbolic photo moodboard">
-                <div class="photo-story-head">
-                    <p class="eyebrow">A moodboard for us</p>
-                    <h2 class="section-title">If a feeling were a photograph.</h2>
-                    <p class="section-copy">The words, the waiting, and the someday. A little moodboard of everything I feel for you.</p>
+            <section class="section photo-story us-gallery reveal" id="photoStory" aria-labelledby="photoStoryTitle">
+                <div class="us-lead">
+                    <figure class="us-tall">
+                            <button class="us-photo" type="button" data-key="mountains" data-caption="Mountains behind us. Best view beside me."><img data-locked="mountains-sm" width="1200" height="1600" alt="Vanessa and Habib cheek to cheek, with green trees and snowy mountains behind them"></button>
+                            <figcaption>Mountains behind us. Best view beside me.</figcaption>
+                        </figure>
+                    <div class="us-lead-side">
+                        <div class="photo-story-head">
+                            <p class="eyebrow">Our photographs</p>
+                            <h2 class="section-title" id="photoStoryTitle">Us, exactly<br>as we are.</h2>
+                            <p class="section-copy">Mountains, matching jerseys, and one very patient bench. Tap any photo to see it properly.</p>
+                            <button class="gold-button" id="openAlbum" type="button">Open the whole album <span aria-hidden="true">↗</span></button>
+                        </div>
+                        <figure class="us-wide">
+                            <button class="us-photo" type="button" data-key="old-town" data-caption="The laugh I would cross any city for."><img data-locked="old-town-sm" width="1307" height="738" alt="Vanessa laughing out loud in an old town square while Habib kisses her cheek"></button>
+                            <figcaption>The laugh I would cross any city for.</figcaption>
+                        </figure>
+                    </div>
                 </div>
-                <div class="photo-story-grid">
-                    <figure class="photo-card">
-                        <img src="assets/images/unsplash-love-letter.jpg" loading="lazy" decoding="async" alt="A rose and love letter with romantic details">
-                        <figcaption><span>The Letter</span><strong>Every word keeps finding its way back to you.</strong></figcaption>
-                    </figure>
-                    <figure class="photo-card">
-                        <img src="assets/images/unsplash-heart-hands.jpg" loading="lazy" decoding="async" alt="Hands making a heart shape in front of a sunset">
-                        <figcaption><span>The Distance</span><strong>Even far away, my heart still knows your shape.</strong></figcaption>
-                    </figure>
-                    <figure class="photo-card">
-                        <img src="assets/images/unsplash-holding-hands.jpg" loading="lazy" decoding="async" alt="A couple holding hands in golden sunset light">
-                        <figcaption><span>The Future</span><strong>One day, no countdown. Just your hand in mine.</strong></figcaption>
-                    </figure>
+                <div class="us-row">
+                        <figure class="us-portrait">
+                            <button class="us-photo" type="button" data-key="hoodie" data-caption="Me, being serious. You, not helping."><img data-locked="hoodie-sm" width="738" height="1307" alt="Vanessa smiling beside Habib, who has his hood up and a serious face"></button>
+                            <figcaption>Me, being serious. You, not helping.</figcaption>
+                        </figure>
+                        <figure class="us-wide">
+                            <button class="us-photo" type="button" data-key="jerseys" data-caption="Same team. Obviously."><img data-locked="jerseys-sm" width="1307" height="738" alt="Vanessa and Habib squinting into the sun in matching football jerseys, her tongue out"></button>
+                            <figcaption>Same team. Obviously.</figcaption>
+                        </figure>
+                        <figure class="us-portrait">
+                            <button class="us-photo" type="button" data-key="tongue-out" data-caption="This girl. This is who I fell for."><img data-locked="tongue-out-sm" width="738" height="979" alt="Habib looking serious while Vanessa leans in with her tongue out"></button>
+                            <figcaption>This girl. This is who I fell for.</figcaption>
+                        </figure>
+                </div>
+                <div class="film">
+                    <p class="film-title">One bench, three frames</p>
+                    <div class="film-frames">
+                        <figure class="film-frame">
+                            <button class="us-photo" type="button" data-key="bench-1" data-caption="Hand on your heart. Mine was already yours."><img data-locked="bench-1-sm" width="1307" height="738" alt="Vanessa with her hand on her heart, leaning back against Habib on a park bench"></button>
+                            <figcaption>Hand on your heart. Mine was already yours.</figcaption>
+                        </figure>
+                        <figure class="film-frame">
+                            <button class="us-photo" type="button" data-key="bench-2" data-caption="Find Habib."><img data-locked="bench-2-sm" width="1307" height="738" alt="Vanessa smiling while her curls cover half of Habib’s face"></button>
+                            <figcaption>Find Habib.</figcaption>
+                        </figure>
+                        <figure class="film-frame">
+                            <button class="us-photo" type="button" data-key="bench-3" data-caption="The secret was: I love you."><img data-locked="bench-3-sm" width="1307" height="738" alt="Vanessa shielding Habib with her hand as he whispers close to her cheek"></button>
+                            <figcaption>The secret was: I love you.</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </section>
             <section class="section colors-of-you reveal" id="colorsOfYou" aria-labelledby="colorsTitle">
@@ -283,17 +345,17 @@
                     <p class="section-copy">Every colour I love has a little of you in it. Tap one and step inside it.</p>
                 </div>
                 <div class="palette" role="list">
-                    <button class="swatch-card" type="button" role="listitem" data-color="#f2a7bb" data-ink="#5a1f33" data-name="Peony" data-of="Your laugh" data-line="Bright, a little loud, and my favourite sound in the whole world."><span class="swatch-chip"></span><strong>Peony</strong><small>Your laugh</small></button>
-                    <button class="swatch-card" type="button" role="listitem" data-color="#eab872" data-ink="#4d2f0c" data-name="Honey" data-of="Your eyes when you are happy" data-line="Warm enough to turn any ordinary room into late afternoon light."><span class="swatch-chip"></span><strong>Honey</strong><small>Your happy eyes</small></button>
-                    <button class="swatch-card" type="button" role="listitem" data-color="#bba7de" data-ink="#2f2150" data-name="Lavender" data-of="You, half asleep" data-line="Soft, slow, a little sleepy, and completely impossible not to adore."><span class="swatch-chip"></span><strong>Lavender</strong><small>You, half asleep</small></button>
-                    <button class="swatch-card" type="button" role="listitem" data-color="#9fd0c4" data-ink="#123c35" data-name="Sea glass" data-of="Your kindness" data-line="Clear and gentle, smoothed by everything you have carried so gracefully."><span class="swatch-chip"></span><strong>Sea glass</strong><small>Your kindness</small></button>
-                    <button class="swatch-card" type="button" role="listitem" data-color="#da9a86" data-ink="#4a1f14" data-name="Rose gold" data-of="Your heart" data-line="Rare, warm, and worth more than anything I will ever own."><span class="swatch-chip"></span><strong>Rose gold</strong><small>Your heart</small></button>
-                    <button class="swatch-card" type="button" role="listitem" data-color="#4b2346" data-ink="#fbe7f0" data-name="Plum night" data-of="Your voice at night" data-line="Deep and calm. The last thing I want to hear before I fall asleep."><span class="swatch-chip"></span><strong>Plum night</strong><small>Your voice at night</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#f2a7bb" data-ink="#5a1f33" data-name="Peony" data-photo="her-peony" data-of="Your laugh" data-line="Bright, a little loud, and my favourite sound in the whole world."><span class="swatch-chip"></span><strong>Peony</strong><small>Your laugh</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#eab872" data-ink="#4d2f0c" data-name="Honey" data-photo="her-honey" data-of="Your eyes when you are happy" data-line="Warm enough to turn any ordinary room into late afternoon light."><span class="swatch-chip"></span><strong>Honey</strong><small>Your happy eyes</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#bba7de" data-ink="#2f2150" data-name="Lavender" data-photo="her-lavender" data-of="You, half asleep" data-line="Soft, slow, a little sleepy, and completely impossible not to adore."><span class="swatch-chip"></span><strong>Lavender</strong><small>You, half asleep</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#9fd0c4" data-ink="#123c35" data-name="Sea glass" data-photo="her-seaglass" data-of="Your kindness" data-line="Clear and gentle, smoothed by everything you have carried so gracefully."><span class="swatch-chip"></span><strong>Sea glass</strong><small>Your kindness</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#da9a86" data-ink="#4a1f14" data-name="Rose gold" data-photo="her-rosegold" data-of="Your heart" data-line="Rare, warm, and worth more than anything I will ever own."><span class="swatch-chip"></span><strong>Rose gold</strong><small>Your heart</small></button>
+                    <button class="swatch-card" type="button" role="listitem" data-color="#4b2346" data-ink="#fbe7f0" data-name="Plum night" data-photo="her-plum" data-of="Your voice at night" data-line="Deep and calm. The last thing I want to hear before I fall asleep."><span class="swatch-chip"></span><strong>Plum night</strong><small>Your voice at night</small></button>
                 </div>
             </section>
 
             <section class="section cinematic-promise reveal" aria-label="A promise across the distance">
-                <div class="cinematic-promise-image" aria-hidden="true"></div>
+                <button class="us-photo cinematic-promise-image" type="button" data-key="autumn" data-caption="Autumn, and your arms around me."><img data-locked="autumn-sm" width="1600" height="900" alt="Vanessa hugging Habib from behind on a sunny autumn day, leaves all over the grass"></button>
                 <div class="cinematic-promise-shade" aria-hidden="true"></div>
                 <div class="cinematic-promise-copy">
                     <p class="eyebrow">Until there are no miles between us</p>
@@ -333,10 +395,17 @@
             </header>
 
             <section class="section coupon-room reveal" id="coupons" aria-labelledby="couponTitle">
+                <div class="coupon-top">
                 <div class="coupon-head">
                     <p class="eyebrow">Valid forever · no expiry date · no take-backs</p>
                     <h2 class="section-title" id="couponTitle">Love coupons,<br><em>signed by me.</em></h2>
                     <p class="section-copy">Scratch the foil with your finger to see what is inside. Whenever you want one, tap redeem and the message comes straight to me. I will honour every single one.</p>
+                </div>
+                <figure class="print coupon-print">
+                    <span class="note-tape" aria-hidden="true"></span>
+                    <button class="us-photo" type="button" data-key="market" data-caption="Proof that I deliver: two wraps, one very happy customer."><img data-locked="market-sm" width="738" height="1307" alt="Vanessa beaming at a street market with a loaded wrap in her hand, Habib behind her with his own"></button>
+                    <figcaption>Proof that I deliver: two wraps, one very happy customer.</figcaption>
+                </figure>
                 </div>
                 <div class="coupon-book" id="couponBook"></div>
                 <p class="note-feedback coupon-feedback" id="couponFeedback" role="status"></p>
@@ -400,13 +469,20 @@
                     <div class="hug-milestone" id="hugText">0 hugs saved for Vanessa.</div>
                 </article>
             </section>
-            <section class="section card reveal" id="quiz">
+            <section class="section card quiz-room reveal" id="quiz">
+                <figure class="print quiz-print">
+                    <button class="us-photo" type="button" data-key="tiny-bike" data-caption="A Ferrari in the window. I went with the other one."><img data-locked="tiny-bike-sm" width="1200" height="1600" alt="Habib outside a sports car showroom at night, proudly carrying a tiny green bicycle"></button>
+                    <figcaption>A Ferrari in the window. I went with the other one.</figcaption>
+                </figure>
+                <div class="quiz-side">
                 <p class="eyebrow">A game with only one real prize: you</p>
                 <h2 class="section-title">How well do you know me?</h2>
+                <p class="section-copy">Study the subject carefully before you begin.</p>
                 <div class="quiz-box" id="quizBox">
                     <div class="quiz-question" id="quizQuestion"></div>
                     <div class="quiz-options" id="quizOptions"></div>
                     <div class="quiz-message" id="quizMessage"></div>
+                </div>
                 </div>
             </section>
             <section class="section grid interactive-grid">
@@ -443,13 +519,19 @@
                 <h2 class="chapter-title">Under the same sky</h2>
                 <p class="chapter-line">Wherever you are tonight, look up. It is the same sky I am looking at.</p>
             </header>
-            <section class="section card reveal" id="heartbeatSection">
+            <section class="section card heartbeat-room reveal" id="heartbeatSection">
+                <figure class="print night-print">
+                    <button class="us-photo" type="button" data-key="night-walk" data-caption="One more lap around the block?"><img data-locked="night-walk-sm" width="1600" height="1200" alt="Vanessa and Habib close together on a night walk, street lights glowing behind them"></button>
+                    <figcaption>One more lap around the block?</figcaption>
+                </figure>
+                <div class="heartbeat-side">
                 <p class="eyebrow">Beating for one person only</p>
                 <h2 class="section-title">Put your ear to my chest.</h2>
                 <div style="text-align:center;padding:14px 0 4px">
                     <button class="heartbeat-btn" id="heartbeatBtn" type="button" aria-label="Tap to hear heartbeat">♥</button>
                     <p class="heartbeat-label">Tap me</p>
                     <p class="heartbeat-msg" id="heartbeatMsg">This beats for you.</p>
+                </div>
                 </div>
             </section>
             <section class="section card reveal" id="constellationSection">
@@ -524,6 +606,7 @@
                             <small>Break the seal</small>
                         </button>
                         <div class="finale-reveal" id="finaleReveal" aria-live="polite">
+                            <button class="us-photo" type="button" data-key="red-lights" data-caption="Every future I like has this in it."><img data-locked="red-lights-sm" width="900" height="1600" alt="Vanessa and Habib leaning into each other under warm red lights"></button>
                             <p class="finale-reveal-kicker">My final promise</p>
                             <p>Vanessa, this page will end. The music will stop. The screen will go dark. But I will still be choosing you—tomorrow, in the ordinary moments, and in every future we are lucky enough to reach.</p>
                             <strong>There is no final page for us.</strong>
@@ -572,6 +655,20 @@
 
     <!-- Idle detection message -->
     <div class="idle-float" id="idleFloat" role="status" aria-live="polite"></div>
+
+    <dialog class="album" id="album" aria-label="Our photo album">
+        <div class="album-glow" id="albumGlow" aria-hidden="true"></div>
+        <div class="album-bar">
+            <span class="album-count" id="albumCount"></span>
+            <button class="album-close" id="albumClose" type="button" aria-label="Close the album">×</button>
+        </div>
+        <figure class="album-stage" id="albumStage">
+            <img id="albumImage" alt="">
+            <figcaption id="albumCaption" aria-live="polite"></figcaption>
+        </figure>
+        <button class="album-step album-prev" id="albumPrev" type="button" aria-label="Previous photo">←</button>
+        <button class="album-step album-next" id="albumNext" type="button" aria-label="Next photo">→</button>
+    </dialog>
 
     <section class="modal" id="passwordModal" aria-hidden="true">
         <div class="modal-content">
@@ -646,6 +743,7 @@
             </form>
         </div>
     </section>
+    <script src="assets/lock.js" defer></script>
     <script src="assets/main.js" defer></script>
 </body>
 </html>

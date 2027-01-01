@@ -1,7 +1,6 @@
 // Password for the secret hidden page.
         const SECRET_PASSWORD = "forever";
-        // Password for entering the website.
-        const WEBSITE_PASSWORD = "Albe w 3omre w hayete";
+        // The phrase for entering the website is not written anywhere in this code. It is the key to the photos.
         // Date when the love counter began.
         const LOVE_STARTED = "2026-05-16T00:00:00+02:00";
 
@@ -10,6 +9,66 @@
             getItem(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
             setItem(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Session interactions still work. */ } }
         };
+        // Our photos are stored scrambled. Only the right phrase can turn them back into pictures.
+        const photoVault = (() => {
+            const opened = new Map();
+            let key = null;
+            const fromBase64 = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
+            const decrypt = (secret, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: data.subarray(0, 12) }, secret, data.subarray(12));
+            return {
+                async unlock(phrase) {
+                    const words = phrase.toLowerCase().replace(/[^a-z]+/g, " ").trim();
+                    const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(words), "PBKDF2", false, ["deriveKey"]);
+                    const secret = await crypto.subtle.deriveKey(
+                        { name: "PBKDF2", hash: "SHA-256", salt: fromBase64(PHOTO_LOCK.salt), iterations: PHOTO_LOCK.iterations },
+                        material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+                    );
+                    try { await decrypt(secret, fromBase64(PHOTO_LOCK.check)); } catch { return false; }
+                    key = secret;
+                    return true;
+                },
+                open(name) {
+                    // Opened straight from Habib's computer, the page uses the original files beside it.
+                    if (window.location.protocol === "file:") return Promise.resolve(`assets/images/us/${name}.webp`);
+                    if (!opened.has(name)) {
+                        const photo = (async () => {
+                            const response = await fetch(`assets/locked/${name}.bin`);
+                            if (!response.ok) throw new Error(`Photo ${name} is missing`);
+                            const picture = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
+                            return URL.createObjectURL(new Blob([picture], { type: "image/webp" }));
+                        })();
+                        photo.catch(() => opened.delete(name));
+                        opened.set(name, photo);
+                    }
+                    return opened.get(name);
+                }
+            };
+        })();
+
+        // Small copies first so nothing is ever empty, then sharper ones as she reaches them.
+        async function revealPhotos() {
+            const sharpen = new IntersectionObserver((entries) => {
+                entries.forEach(async ({ isIntersecting, target }) => {
+                    if (!isIntersecting) return;
+                    sharpen.unobserve(target);
+                    const needed = target.clientWidth * window.devicePixelRatio;
+                    if (needed < target.naturalWidth * 1.15 || Number(target.getAttribute("width")) <= target.naturalWidth) return;
+                    try { target.src = await photoVault.open(target.closest(".us-photo").dataset.key); } catch { /* The small copy stays. */ }
+                });
+            }, { rootMargin: "500px 0px" });
+            const reveal = async (image) => {
+                try {
+                    image.src = await photoVault.open(image.dataset.locked);
+                    await image.decode();
+                    if (image.closest(".us-photo")) sharpen.observe(image);
+                } catch { /* One missing photo never stops the rest. */ }
+            };
+            const [first, ...rest] = document.querySelectorAll("img[data-locked]");
+            await reveal(first);
+            await Promise.all(rest.map(reveal));
+            document.querySelectorAll(".swatch-card").forEach((card) => photoVault.open(card.dataset.photo).catch(() => {}));
+        }
+
         function readMemories() {
             try {
                 const saved = JSON.parse(safeStorage.getItem("vanessa-secret-memories") || "[]");
@@ -596,18 +655,32 @@
                 $("#mainContent").focus({ preventScroll: true });
                 startParticles();
                 playIntro();
+                revealPhotos();
             };
+            // Once it has worked on her phone, the phrase is waiting for her next time.
+            input.value = safeStorage.getItem("vanessa-phrase") || "";
 
-            $("#websiteGateForm").addEventListener("submit", (event) => {
+            $("#websiteGateForm").addEventListener("submit", async (event) => {
                 event.preventDefault();
-                if (input.value.trim().toLowerCase() !== WEBSITE_PASSWORD.toLowerCase()) {
-                    error.textContent = "Not quite. Enter the exact phrase Habib chose for you.";
+                const button = event.submitter || $("#websiteGateForm button");
+                if (button.disabled) return;
+                button.disabled = true;
+                error.textContent = "Opening…";
+                let open = false;
+                try {
+                    open = await photoVault.unlock(input.value);
+                    error.textContent = open ? "" : "Not quite. Enter the new phrase Habib sent you.";
+                } catch {
+                    error.textContent = "This browser could not open the lock. Please try Safari or Chrome.";
+                }
+                button.disabled = false;
+                if (!open) {
                     input.classList.remove("shake");
                     void input.offsetWidth;
                     input.classList.add("shake");
                     return;
                 }
-                error.textContent = "";
+                safeStorage.setItem("vanessa-phrase", input.value.trim());
                 unlock();
             });
 
@@ -617,10 +690,12 @@
         function initOpenWhen() {
             const note = $("#openWhenNote");
             const cards = Array.from(document.querySelectorAll(".open-card"));
+            const photos = Array.from(document.querySelectorAll(".open-when-photo"));
             if (!note || !cards.length) return;
 
-            cards.forEach((card) => {
+            cards.forEach((card, cardIndex) => {
                 card.addEventListener("click", () => {
+                    photos.forEach((photo, photoIndex) => { photo.hidden = photoIndex !== cardIndex; });
                     cards.forEach((item) => {
                         item.classList.toggle("active", item === card);
                         item.setAttribute("aria-pressed", String(item === card));
@@ -1111,6 +1186,9 @@
                     flood.style.setProperty("--flood-ink", card.dataset.ink);
                     flood.style.setProperty("--flood-x", `${x}px`);
                     flood.style.setProperty("--flood-y", `${y}px`);
+                    const floodPhoto = $("#colorFloodPhoto");
+                    floodPhoto.removeAttribute("src");
+                    photoVault.open(card.dataset.photo).then((photo) => { if (opener === card) floodPhoto.src = photo; }).catch(() => {});
                     $("#colorFloodOf").textContent = card.dataset.of;
                     $("#colorFloodName").textContent = card.dataset.name;
                     $("#colorFloodLine").textContent = card.dataset.line;
@@ -1121,6 +1199,70 @@
             });
             flood.addEventListener("click", close);
             document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+        }
+
+        // Every photo on the page, in order, as one full-screen album.
+        function initAlbum() {
+            const album = $("#album");
+            const image = $("#albumImage");
+            const stage = $("#albumStage");
+            const photos = Array.from(document.querySelectorAll(".us-photo"));
+            if (!album || !photos.length || typeof album.showModal !== "function") return;
+            let index = 0;
+            let startX = 0;
+            let startY = 0;
+
+            const show = (next) => {
+                index = (next + photos.length) % photos.length;
+                const button = photos[index];
+                const small = button.querySelector("img");
+                image.classList.remove("is-in");
+                void image.offsetWidth;
+                const shown = index;
+                if (small.src) image.src = small.src; else image.removeAttribute("src");
+                photoVault.open(button.dataset.key).then((photo) => { if (index === shown) image.src = photo; }).catch(() => {});
+                image.width = small.getAttribute("width");
+                image.height = small.getAttribute("height");
+                image.alt = small.alt;
+                image.classList.add("is-in");
+                $("#albumGlow").style.backgroundImage = small.src ? `url("${small.src}")` : "none";
+                $("#albumCaption").textContent = button.dataset.caption;
+                $("#albumCount").textContent = `${index + 1} of ${photos.length}`;
+                [index + 1, index - 1].forEach((near) => {
+                    photoVault.open(photos[(near + photos.length) % photos.length].dataset.key).catch(() => {});
+                });
+            };
+            const open = (next) => {
+                show(next);
+                album.showModal();
+                document.documentElement.classList.add("album-open");
+            };
+
+            photos.forEach((button, photoIndex) => {
+                button.setAttribute("aria-label", `Open photo: ${button.querySelector("img").alt}`);
+                button.addEventListener("click", () => open(photoIndex));
+            });
+            $("#openAlbum").addEventListener("click", () => open(0));
+            $("#albumPrev").addEventListener("click", () => show(index - 1));
+            $("#albumNext").addEventListener("click", () => show(index + 1));
+            $("#albumClose").addEventListener("click", () => album.close());
+            album.addEventListener("close", () => document.documentElement.classList.remove("album-open"));
+            album.addEventListener("click", (event) => {
+                if (event.target === album || event.target === stage) album.close();
+            });
+            album.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowLeft") show(index - 1);
+                if (event.key === "ArrowRight") show(index + 1);
+            });
+            stage.addEventListener("touchstart", (event) => {
+                startX = event.touches[0].clientX;
+                startY = event.touches[0].clientY;
+            }, { passive: true });
+            stage.addEventListener("touchend", (event) => {
+                const moveX = event.changedTouches[0].clientX - startX;
+                const moveY = event.changedTouches[0].clientY - startY;
+                if (Math.abs(moveX) > 45 && Math.abs(moveX) > Math.abs(moveY)) show(index + (moveX < 0 ? 1 : -1));
+            }, { passive: true });
         }
 
         function initBouquet() {
@@ -1278,6 +1420,7 @@
         initChapterWashes();
         initColorsOfYou();
         initBouquet();
+        initAlbum();
         initSparkleTrail();
         heroTitle.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {

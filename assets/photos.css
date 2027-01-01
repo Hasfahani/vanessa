@@ -1,0 +1,208 @@
+/* Our photographs: real pictures of us, woven through every chapter. */
+.us-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--surface-soft); overflow: hidden; cursor: zoom-in; }
+.us-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: none !important; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+img[data-locked]:not([src]), .color-flood-photo:not([src]) { visibility: hidden; }
+.us-photo:hover img { transform: scale(1.035); }
+.us-photo:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+.us-photo.hush::after { content: ''; position: absolute; inset: 0 0 62%; background: linear-gradient(#0c0a0ce6, #0c0a0c00); pointer-events: none; }
+.us-photo.hush img { object-position: 50% 100%; }
+
+/* A printed photo: white border, a strip of tape, a line in my handwriting. */
+.print { position: relative; margin: 0; padding: 11px 11px 0; background: var(--surface); border: 1px solid var(--edge); border-radius: 3px; box-shadow: var(--shadow); }
+.print figcaption, .open-when-photo figcaption, .us-gallery figcaption { font: italic 500 20px/1.3 'Cormorant Garamond', Georgia, serif; color: var(--crimson); text-wrap: balance; }
+.print figcaption { padding: 14px 6px 18px; text-align: center; }
+.print .note-tape { top: -15px; }
+
+/* Real section heights, so every menu link lands exactly where it should. */
+html { scroll-padding-top: 82px; }
+.site .section { content-visibility: visible; }
+
+/* The first screen belongs to her and to our photo; the little extras arrive as she scrolls. */
+.hearts-counter, .rain-btn, .memory-fab { transition: opacity .4s ease, visibility .4s, transform .2s ease; }
+body:not(.past-hero) .hearts-counter, body:not(.past-hero) .rain-btn, body:not(.past-hero) .memory-fab { opacity: 0; visibility: hidden; }
+
+/* Six words need a little more room at the door */
+#websiteGateInput { padding-inline: 12px; font-weight: 500; letter-spacing: -.01em; }
+
+/* Hero */
+.hero-portrait { width: min(100%, 480px); justify-self: center; }
+.hero-portrait .us-photo { border-radius: 110px 110px 1px 1px; }
+.hero-portrait .us-photo img { height: clamp(460px, 46vw, 610px); border-radius: 0; object-position: 50% 14%; }
+
+/* Love map */
+.love-map-grid a { position: relative; align-content: start; }
+.map-thumb { position: absolute; top: 15px; right: 15px; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--edge); }
+.love-map-grid small { min-height: 44px; }
+
+/* Letter */
+.letter-print { float: right; width: min(300px, 42%); margin: 12px -8px 22px 36px; transform: rotate(2.5deg); }
+.letter-print .us-photo { aspect-ratio: .88; }
+.letter-paper::after { content: ''; display: block; clear: both; }
+
+/* Open when */
+.open-when-reading { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: 30px; }
+.open-when-photos { display: grid; align-items: center; min-height: 500px; }
+.open-when-photo { margin: 0; text-align: center; animation: note-arrive .5s ease both; }
+.open-when-photo .us-photo { aspect-ratio: 3 / 4; border-radius: 4px; box-shadow: var(--shadow); }
+.open-when-photo figcaption { padding-top: 14px; }
+.open-when-photo.is-phone .us-photo { width: 205px; aspect-ratio: 735 / 1600; margin: auto; border: 7px solid #17131a; border-radius: 34px; background: #17131a; box-shadow: 0 0 0 1px #4b424f, var(--shadow); }
+.open-when-photo.is-phone .us-photo img { border-radius: 27px; }
+.open-when-reading .open-when-note { margin: 0; font-size: clamp(23px, 2.3vw, 29px); line-height: 1.5; }
+
+/* Ten out of ten */
+.score-photo { margin: 0; }
+.score-photo .us-photo { aspect-ratio: .88; border-radius: 3px; background: var(--deep); }
+.score-photo figcaption { padding-top: 12px; font: italic 500 20px/1.3 'Cormorant Garamond', Georgia, serif; color: var(--dark-accent); }
+@media (min-width: 900px) { .score-room { grid-template-columns: 300px minmax(0, 1fr) 200px; } }
+
+.score-slash { color: var(--dark-text); }
+
+/* The gallery */
+.us-gallery figure { margin: 0; }
+.us-gallery figcaption { padding: 11px 2px 0; }
+.us-gallery .us-photo { border-radius: 4px; }
+.us-lead { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 3vw, 36px); align-items: stretch; }
+.us-tall { display: flex; flex-direction: column; }
+.us-tall .us-photo { flex: 1; min-height: 620px; }
+.us-tall .us-photo img { position: absolute; inset: 0; object-position: 40% 100%; }
+.us-lead-side { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+.us-lead-side .photo-story-head { width: auto; margin: 0; text-align: left; }
+.us-lead-side .section-title { text-align: left; font-size: clamp(46px, 5.6vw, 74px); }
+.us-lead-side .section-copy { margin: 18px 0 24px; max-width: 410px; text-align: left; }
+.us-wide .us-photo { aspect-ratio: 1307 / 738; }
+.us-row { display: grid; grid-template-columns: .75fr 1.771fr .75fr; gap: clamp(14px, 2vw, 22px); margin-top: 34px; }
+.us-portrait .us-photo { aspect-ratio: 3 / 4; }
+.us-portrait:first-child .us-photo img { object-position: 50% 48%; }
+
+/* Three frames from the same bench, on one strip of film */
+.film { position: relative; margin-top: 44px; padding: 34px 20px; border-radius: 5px; background: var(--deep); }
+.film::before, .film::after { content: ''; position: absolute; left: 20px; right: 20px; height: 9px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--dark-text) 82%, transparent) 0 13px, transparent 13px 27px); border-radius: 2px; opacity: .55; }
+.film::before { top: 12px; }
+.film::after { bottom: 12px; }
+.film-title { margin: 0 0 14px; font: italic 500 25px/1.2 'Cormorant Garamond', Georgia, serif; color: var(--dark-text); }
+.film-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.film-frame .us-photo { aspect-ratio: 1307 / 738; border-radius: 2px; }
+.us-gallery .film-frame figcaption { color: var(--dark-accent); }
+
+/* A colour, with her inside it */
+.color-flood { overflow-y: auto; }
+.color-flood-photo { display: block; width: clamp(170px, 34vh, 270px); height: auto; aspect-ratio: 1; margin: 0 auto 24px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 7px color-mix(in srgb, white 30%, transparent), 0 24px 50px #0000002b; }
+
+/* The promise: the photo on top, the words below it, never over our faces */
+.cinematic-promise { display: flex; flex-direction: column; min-height: 0; background: #1d1519; }
+.cinematic-promise .cinematic-promise-image { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 9; background: none; transform: none; }
+.cinematic-promise.is-visible .cinematic-promise-image { transform: none; }
+.cinematic-promise-shade { display: none; }
+.cinematic-promise-image::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(transparent 48%, #1d151999 76%, #1d1519 100%); pointer-events: none; }
+.cinematic-promise-copy { position: relative; z-index: 2; margin: -84px auto 0; padding-bottom: 54px; pointer-events: none; }
+.cinematic-promise blockquote { font-size: clamp(3rem, 6.4vw, 5.4rem); color: #fff4ea; }
+.cinematic-promise .eyebrow { color: #f0cfc0; }
+.cinematic-promise-copy > p:last-child { color: #fff4ea; }
+
+/* Coupons, quiz, and the night walk */
+.coupon-top { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: clamp(30px, 7vw, 90px); align-items: center; margin-bottom: 46px; }
+.coupon-top .coupon-head { margin: 0; text-align: left; }
+.coupon-head .section-title, .coupon-head .section-copy { text-align: left; margin-left: 0; }
+.coupon-head .section-title { font-size: clamp(44px, 5.6vw, 72px); }
+.coupon-print { transform: rotate(2.4deg); }
+.coupon-print .us-photo { aspect-ratio: 4 / 5; }
+.coupon-print .us-photo img { object-position: 50% 0; }
+.quiz-room { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(26px, 5vw, 58px); align-items: center; }
+.quiz-print { transform: rotate(-1.8deg); }
+.quiz-print .us-photo { aspect-ratio: 4 / 5; }
+.quiz-print .us-photo img { object-position: 50% 62%; }
+.heartbeat-room { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 58px); align-items: center; }
+.quiz-side .eyebrow, .heartbeat-side .eyebrow, #letter > .eyebrow { text-align: center; }
+.heartbeat-side .section-title { margin-bottom: 34px; }
+.night-print { transform: rotate(-1.2deg); }
+.night-print .us-photo { aspect-ratio: 4 / 3; }
+
+/* The last photo waits behind the seal */
+.finale.glowing .finale-vows span { background: color-mix(in srgb, var(--dark-accent) 20%, transparent); border-color: var(--dark-accent); }
+.finale-reveal { text-align: center; }
+.finale-reveal p, .finale-reveal strong { text-wrap: balance; }
+.finale-reveal .us-photo { width: min(300px, 78%); aspect-ratio: 4 / 5; margin: 0 auto 30px; border: 9px solid #fffaf5; box-shadow: 0 18px 44px #00000047; transform: rotate(-2deg); }
+.finale-reveal .us-photo img { object-position: 50% 32%; }
+.finale:not(.promise-open) .finale-reveal { visibility: hidden; }
+.promise-open .finale-reveal { max-height: 1500px; }
+
+/* The album */
+.album-open { overflow: hidden; }
+.album { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #120d11; color: #fff6f0; }
+.album[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: album-in .35s ease both; }
+.album::backdrop { background: #120d11; }
+.album-glow { position: absolute; inset: -60px; z-index: 0; background: center / cover no-repeat; filter: blur(60px) saturate(1.2) brightness(.42); }
+.album-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: max(12px, env(safe-area-inset-top)) 18px 4px 24px; }
+.album-count { font: italic 500 20px 'Cormorant Garamond', Georgia, serif; }
+.album-close, .album-step { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #fff6f04d; border-radius: 50%; background: #120d1180; color: #fff6f0; font: 20px/1 'Raleway', system-ui, sans-serif; transition: background .2s, transform .2s; }
+.album-close { font-size: 26px; }
+.album-close:hover, .album-step:hover { background: #fff6f02e; }
+.album-step:active { transform: scale(.93); }
+.album-close:focus-visible, .album-step:focus-visible { outline: 2px solid #fff6f0; outline-offset: 3px; }
+.album-stage { position: relative; z-index: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; min-height: 0; margin: 0; padding: 6px 90px 26px; touch-action: pan-y pinch-zoom; }
+.album-stage img { min-height: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.album-stage img.is-in { animation: album-photo .45s cubic-bezier(.2,.7,.2,1) both; }
+.album-stage figcaption { max-width: 620px; min-height: 62px; padding: 16px 0 0; text-align: center; text-wrap: balance; font: italic 500 clamp(22px, 2.4vw, 29px)/1.3 'Cormorant Garamond', Georgia, serif; }
+.album-step { position: absolute; z-index: 2; top: 50%; margin-top: -24px; }
+.album-prev { left: 24px; }
+.album-next { right: 24px; }
+@keyframes album-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes album-photo { from { opacity: 0; transform: scale(.975); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 899px) {
+  .us-lead { grid-template-columns: 1fr; }
+  .us-lead-side { display: contents; }
+  .us-lead-side .photo-story-head { order: -1; }
+  .us-tall .us-photo { flex: none; min-height: 0; aspect-ratio: 3 / 4; }
+  .coupon-top { grid-template-columns: minmax(0, 1fr) 240px; gap: 34px; }
+  .quiz-room { grid-template-columns: 240px minmax(0, 1fr); }
+  .heartbeat-room { grid-template-columns: 1fr; }
+  .open-when-reading { grid-template-columns: 260px minmax(0, 1fr); }
+}
+@media (max-width: 699px) {
+  /* On her phone: her name, then us, all on the first screen. */
+  .hero { gap: 0 !important; align-items: center; }
+  .hero-content { display: contents; text-align: center; }
+  .hero-content > * { order: 2; }
+  .hero-content > .eyebrow, .hero-content > .hero-pretitle, .hero-content > .hero-title, .hero-content > .love-languages { order: 0; }
+  .hero-portrait { order: 1; width: min(330px, 91%); margin: 6px auto 34px; }
+  .hero-scroll { order: 3; }
+  .hero-portrait .us-photo { border-radius: 105px 105px 1px 1px; }
+  .hero-portrait .us-photo img { height: 430px; }
+  .map-thumb { width: 46px; height: 46px; top: 13px; right: 13px; }
+  .love-map-grid small { min-height: 34px; padding-right: 52px; }
+  .letter-print { float: none; width: min(270px, 94%); margin: 14px auto 30px; }
+  .open-when-reading { grid-template-columns: 1fr; gap: 24px; margin-top: 26px; }
+  .open-when-photos { min-height: 0; }
+  .open-when-reading .open-when-note { order: -1; }
+  .open-when-photo .us-photo { width: min(270px, 100%); margin: auto; }
+  .open-when-photo.is-phone .us-photo { width: 190px; }
+  .us-lead-side .section-title { font-size: 48px !important; }
+  .us-row { grid-template-columns: 1fr 1fr; gap: 22px 12px; margin-top: 22px; }
+  .us-row .us-wide { grid-column: 1 / -1; order: -1; }
+  .us-row .us-portrait figcaption { font-size: 18px; }
+  .film { margin-top: 34px; padding: 22px 34px; }
+  .film::before, .film::after { top: 16px; bottom: 16px; left: auto; right: auto; width: 9px; height: auto; background: repeating-linear-gradient(color-mix(in srgb, var(--dark-text) 82%, transparent) 0 13px, transparent 13px 27px); }
+  .film::before { left: 12px; }
+  .film::after { right: 12px; }
+  .film-frames { grid-template-columns: 1fr; gap: 18px; }
+  .cinematic-promise .cinematic-promise-image { aspect-ratio: 1 / 1; }
+  .cinematic-promise-image img { object-position: 57% 50%; }
+  .cinematic-promise-copy { margin-top: -38px; padding-bottom: 38px; }
+  .coupon-top { grid-template-columns: 1fr; gap: 40px; margin-bottom: 34px; }
+  .coupon-head .section-title { font-size: 46px !important; }
+  .coupon-print { width: min(270px, 88%); margin: auto; }
+  .quiz-room { grid-template-columns: 1fr; gap: 30px; }
+  .quiz-print { width: min(270px, 94%); margin: 8px auto 0; }
+  .album-stage { padding: 6px 12px 84px; }
+  .album-stage figcaption { min-height: 70px; }
+  .album-step { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); margin: 0; }
+  .album-prev { left: calc(50% - 58px); }
+  .album-next { right: calc(50% - 58px); }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .score-room { grid-template-columns: 270px minmax(0, 1fr); }
+  .score-photo { grid-row: 1 / 3; }
+  .score-panel { min-height: 150px; }
+  .score-number { font-size: 90px; }
+}
