@@ -664,7 +664,7 @@
                 revealPhotos();
             };
             // Once it has worked on her phone, the phrase is waiting for her next time.
-            input.value = safeStorage.getItem("vanessa-phrase") || "";
+            input.value = safeStorage.getItem("vanessa-our-phrase") || "";
 
             $("#websiteGateForm").addEventListener("submit", async (event) => {
                 event.preventDefault();
@@ -675,7 +675,7 @@
                 let open = false;
                 try {
                     open = await photoVault.unlock(input.value);
-                    error.textContent = open ? "" : "Not quite. Enter the new phrase Habib sent you.";
+                    error.textContent = open ? "" : "Not quite, my love. Try our little phrase again.";
                 } catch {
                     error.textContent = "This browser could not open the lock. Please try Safari or Chrome.";
                 }
@@ -686,7 +686,9 @@
                     input.classList.add("shake");
                     return;
                 }
-                safeStorage.setItem("vanessa-phrase", input.value.trim());
+                safeStorage.setItem("vanessa-our-phrase", input.value.trim());
+                // Her own words become the line in the Arabic section, so the phrase never sits in this code.
+                $("#ourPhrase").textContent = input.value.trim().toLowerCase();
                 unlock();
             });
 
@@ -1467,6 +1469,10 @@
             "Your laugh makes everything better 💛",
             "You are kinder than you know 💛",
             "Same moon, same love 🌙",
+            "بحبك 💛",
+            "يا روحي إنتِ 💛",
+            "تقبريني 💛",
+            "يا عمري 💛",
             "You are my favourite thought 💛",
             "The way you care so deeply 💛",
             "Your voice is my favourite sound 💛",
